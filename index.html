@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>立法技術論 模試（5択20問）</title>
-<meta name="claude:search" content="立法技術論の期末試験対策サイト。5択20問の模試5回分、1問ごとの解説つき練習、○×ドリル、復習、要点の対比表がある。白地に紺の落ち着いた画面の試験問題集・クイズ。">
+<meta name="claude:search" content="立法技術論の期末試験対策サイト。200問から20問を出題する5択の模試、根拠つき解説、初学者向けの全体の概要、要点の対比表、講義資料がある。白地に紺の落ち着いた画面の試験問題集・クイズ。">
 <style>
 :root{--bg:#f3f5f8;--card:#fff;--ink:#18212f;--mut:#5b6778;--line:#d5dbe4;--soft:#e9edf3;--pri:#1f4e8c;--prit:#fff;--ok:#1b7a4b;--okb:#e5f4ec;--ng:#b3352c;--ngb:#fbeae8;--gold:#8a6100;--goldb:#fbf2da}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10151d;--card:#19212c;--ink:#e7ecf3;--mut:#9dabbd;--line:#334052;--soft:#232d3b;--pri:#7fb0ee;--prit:#0d1624;--ok:#6fd3a0;--okb:#16352a;--ng:#f29a92;--ngb:#3c2120;--gold:#e8c268;--goldb:#362c14}}
@@ -52,18 +52,28 @@ td.r{white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:7px}.chips button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;font-size:14px;cursor:pointer;min-height:40px}.chips button.on{background:var(--pri);border-color:var(--pri);color:var(--prit)}
 details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;font-weight:600}
 .foot{position:sticky;bottom:0;background:var(--bg);padding:10px 0 14px;border-top:1px solid var(--line);margin-top:16px}
-.stmt{font-size:18px;line-height:1.85;margin:12px 0 18px}
-.ox{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ox .btn{font-size:20px;min-height:64px}
-a.src{color:var(--pri);font-weight:600}
-input[type=date],select{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;min-height:44px}
+a.lk{color:var(--pri);font-weight:600}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);max-width:380px;padding:20px}dialog::backdrop{background:rgba(10,15,25,.5)}
 textarea{width:100%;height:90px;font-size:13px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
-@media print{body{background:#fff;color:#000;font-size:10.5pt;line-height:1.55}.top,.foot,.np{display:none!important}.wrap{max-width:none;padding:0}.pq{break-inside:avoid;margin-bottom:14pt}.ans{break-before:page}}
+.top{flex-wrap:wrap}.top nav{overflow-x:auto}.top nav a{white-space:nowrap}
+@media(max-width:640px){.top{gap:4px}.top nav{margin:0 -16px;padding:0 12px;width:calc(100% + 32px)}}
+div.opt{cursor:default}.src{border:1px solid var(--line);background:var(--card);color:var(--pri);border-radius:99px;padding:5px 12px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:36px}
+.ev{display:block;width:100%;text-align:left;margin-top:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:9px 12px;font-size:13.5px;line-height:1.6;cursor:pointer}.ev b{color:var(--pri);margin-right:8px;text-decoration:underline}.ev span{display:block;color:var(--mut)}
+.src:focus-visible,.ev:focus-visible,.pgl:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+dialog.sl{max-width:900px;width:calc(100% - 16px);padding:14px}.im{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#fff}.im img{display:block;width:100%;height:auto}.im i{position:absolute;left:1%;right:1%;border:2px solid #d9480f;background:rgba(255,193,7,.2);border-radius:5px;pointer-events:none}
+.pgl{display:flex;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:11px 0;cursor:pointer;font-size:15px}.pgl:first-child{border-top:0}.pgl span{flex:0 0 44px;color:var(--pri);font-weight:700}
+.lead .big{font-size:20px;font-weight:700;line-height:1.6}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.three div,.mp{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;font-size:14.5px;line-height:1.6}.three b,.mp b{font-size:16.5px}.three small,.mp small{color:var(--mut);font-size:13px;margin-top:auto}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mp{background:var(--card)}.mp.top{grid-column:1/-1;background:var(--pri);color:var(--prit);border-color:var(--pri);text-align:center}.mp.top small{color:inherit}.mp.wide{grid-column:span 2}
+.rank{list-style:none;margin:0 0 12px;padding:0}.rank li{border:1px solid var(--line);border-left:0;border-right:0;margin:0 auto -1px;padding:9px 12px;text-align:center;background:var(--bg)}.rank li:nth-child(1){width:55%}.rank li:nth-child(2){width:70%}.rank li:nth-child(3){width:85%}
+.steps{margin:0;padding-left:1.6em}.steps li{padding:0 0 14px 4px}.steps li::marker{font-weight:700;color:var(--pri)}.steps p{margin:0 0 6px;font-size:15px}
+.act{margin:0 0 22px}.act details.card{padding:0 16px;margin:0 0 8px}.act details[open]{padding-bottom:6px}.eg{background:var(--goldb);border-radius:9px;padding:10px 13px;font-size:15px}
+dl{margin:0}dl div{padding:11px 0;border-top:1px solid var(--line)}dl div:first-child{border-top:0}dt{font-weight:700}dd{margin:2px 0 0}
+@media(max-width:640px){.three,.map{grid-template-columns:1fr}.mp.wide{grid-column:auto}.rank li:nth-child(1){width:70%}.rank li:nth-child(2){width:80%}.rank li:nth-child(3){width:90%}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><a href="#home">立法技術論 模試</a><nav id="nav"><a href="#home">ホーム</a><a href="#sum">要点</a><a href="#set">設定</a></nav></header>
+<header class="top"><a href="#home">立法技術論 模試</a><nav id="nav" aria-label="メニュー"><a href="#home">模試</a><a href="#intro">全体の概要</a><a href="#sum">要点</a><a href="#doc">講義資料</a><a href="#set">設定</a></nav></header>
 <main id="app"></main>
 </div>
 <script src="data.js"></script>
