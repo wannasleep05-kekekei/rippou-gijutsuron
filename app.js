@@ -46,7 +46,7 @@ function home(){
   const seen=stat(()=>1),H=S.hist.map((h,i)=>[h,i]).filter(x=>x[0].k==='exam').reverse();
   view('home',`<h1>期末試験対策 5択20問</h1><p class="mut sm">講義資料 第1〜14回をもとにした自作問題です。</p>
   <div class="card"><h2 style="margin:0 0 4px">模試1</h2><p>全${D.q.length}問から20問をランダムに出題します。第1〜14回のすべてから、最低1問ずつ出ます。</p><p class="row" style="margin:0">${S.run?'<button class="btn p" data-go="run">途中から再開する</button><button class="btn" data-go="new">新しく始める</button>':'<button class="btn p" data-go="new">模試を始める</button>'}</p><p class="sm mut" style="margin:10px 0 0">これまでに解いた問題 ${seen.seen} / ${seen.all}問</p></div>
-  <div class="card row"><div class="grow"><h3>はじめて学ぶ人へ</h3><p class="sm" style="margin:0">科目全体の地図と、各回の内容をやさしい言葉で説明しています。</p></div><a class="btn" href="#intro">全体の概要を見る</a></div>
+  <div class="card row"><div class="grow"><h3>はじめて学ぶ人へ</h3><p class="sm" style="margin:0">${mov()}の解説動画と、各回のやさしい説明で全体をつかめます。</p></div><a class="btn" href="#intro">動画と概要を見る</a></div>
   ${H.length?`<h2>これまでの結果</h2><div class="card">${H.slice(0,5).map(([h,i])=>`<div class="li"><div class="grow"><b>${h.s} / ${h.n}</b><div class="sm mut">${new Date(h.t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})}</div></div><a class="btn" href="#res-${i}">解説を見る</a></div>`).join('')}</div>`:''}
   <h2>到達度</h2><div class="card"><p class="sm mut">第0回の「目的」に沿った6区分。直近の解答で正解している問題の数です。</p>
   ${[1,2,3,4,5,6].map(g=>{const s=stat(q=>q.g===g);return `<div style="margin:12px 0"><div class="row sm"><span class="grow">${G[g]}</span><span class="mut">${s.ok} / ${s.all}問</span></div><div class="bar"><i style="width:${pct(s.ok,s.all)}%"></i></div></div>`}).join('')}</div>`);
@@ -103,11 +103,21 @@ function result(i){
   <p class="row"><button class="btn p" data-go="new">新しい20問に挑戦する</button><a class="btn" href="#home">ホームへ</a></p>`);
   on('[data-go]',e=>go(e.dataset.go));on('[data-j]',e=>{const d=document.getElementById('r'+e.dataset.j);d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})});
 }
+/* ---- 解説動画 ---- */
+const mov=()=>`約${Math.round(D.vid.len/60)}分`;
+const movie=()=>`<h2 style="margin-top:18px">動画で全体をつかむ（${mov()}）</h2><div class="card"><p>架空の「夜間騒音防止法」を1つ作りながら、14回分の流れを説明します。字幕つきなので、音を出さなくても見られます。</p>
+  <video id="mv" controls playsinline preload="metadata" poster="video/poster.jpg" src="video/intro.mp4" width="1920" height="1080"></video>
+  <div class="chips" style="margin-top:12px" role="group" aria-label="見たい場面へ移動">${D.vid.ch.map(c=>`<button data-t="${c[0]}">${mmss(c[0]*1000)} ${c[1]}</button>`).join('')}</div>
+  <details style="margin-top:14px"><summary>動画の内容を文字で読む</summary>${D.vid.ch.map(c=>`<h3 style="margin-top:14px">${c[1]}</h3>${c[2].map(l=>`<p style="margin:0 0 6px">${esc(l[1])}${l[2]?' '+chip(l[2],l[3]):''}</p>`).join('')}`).join('')}</details>
+  <p class="sm mut" style="margin:0">音声は合成音声です。<a class="lk" target="_blank" rel="noopener" href="https://huggingface.co/litagin/style_bert_vits2_jvnv">Style-Bert-VITS2 JVNVコーパスモデル</a>（CC BY-SA 4.0）を使用しています。</p></div>`;
+function wireMovie(){const v=$('#mv'),b=$$('[data-t]');b.forEach(e=>e.onclick=()=>{v.currentTime=+e.dataset.t;v.play().catch(()=>{});v.scrollIntoView({behavior:'smooth',block:'center'})});
+  v.ontimeupdate=()=>{let k=-1;if(v.currentTime>0)b.forEach((e,i)=>{if(v.currentTime>=+e.dataset.t-.05)k=i});b.forEach((e,i)=>e.classList.toggle('on',i===k))}}
 /* ---- 全体の概要（初学者向け） ---- */
 function intro(){
   const box=(t,s,l,c='')=>`<div class="mp ${c}"><b>${t}</b><span>${s}</span><small>${l}</small></div>`;
   view('intro',`<h1>はじめての立法技術論</h1><p>法律を学んだことがない人が、最初に全体像をつかむためのページです。</p>
-  <div class="card lead"><p class="big">「法律は、だれが、どこまで、どうやって作れるのか」を学ぶ科目です。</p><div class="three"><div><b>だれが作る？</b><span>国会を中心に、内閣や自治体もルールを作る</span><small>第1〜3回、第9〜11回</small></div><div><b>どこまで作れる？</b><span>憲法が守る権利を侵してはいけない</span><small>第4〜8回</small></div><div><b>どうやって作る？</b><span>点検のしくみと、条文の書き方がある</span><small>第12〜14回</small></div></div></div>
+  ${movie()}
+  <h2>一言でいうと</h2><div class="card lead"><p class="big">「法律は、だれが、どこまで、どうやって作れるのか」を学ぶ科目です。</p><div class="three"><div><b>だれが作る？</b><span>国会を中心に、内閣や自治体もルールを作る</span><small>第1〜3回、第9〜11回</small></div><div><b>どこまで作れる？</b><span>憲法が守る権利を侵してはいけない</span><small>第4〜8回</small></div><div><b>どうやって作る？</b><span>点検のしくみと、条文の書き方がある</span><small>第12〜14回</small></div></div></div>
   <h2>登場人物の地図</h2><p class="sm">一番上に憲法があり、その下でそれぞれが役割を分担しています。</p>
   <div class="map">${box('憲法','国の一番上のルール。だれも反することができない','全体の土台','top')}
   ${box('国会','法律を作る。内閣を監督する','第1〜3回')}${box('内閣と省庁','法律を実行する。政令や省令を作る','第9・10・12回')}${box('裁判所','法律や処分が憲法に反しないか審査する','第7・8回')}
@@ -118,7 +128,7 @@ function intro(){
   <h2>最初に覚える言葉</h2><div class="card"><dl>${D.word.map(w=>`<div><dt>${w[0]}</dt><dd>${w[1]} ${chip(w[2],w[3])}</dd></div>`).join('')}</dl></div>
   <h2>つまずきやすい3つの点</h2><div class="card">${D.trip.map(t=>`<div class="li" style="display:block"><b>${t[0]}</b><p style="margin:4px 0">${t[1]}</p>${chip(t[2],t[3])}</div>`).join('')}</div>
   <h2>次にすること</h2><div class="card"><p>気になる回の要点を読んでから、模試に進んでください。最初は点数を気にせず、解説の「根拠」から講義資料を読むのがおすすめです。</p><p class="row" style="margin:0"><button class="btn p" data-go="${S.run?'run':'new'}">${S.run?'模試の続きへ':'模試を始める'}</button><a class="btn" href="#sum">要点を見る</a></p></div>`);
-  on('[data-go]',e=>go(e.dataset.go));
+  wireMovie();on('[data-go]',e=>go(e.dataset.go));
 }
 /* ---- 要点 ---- */
 function sum(k){
