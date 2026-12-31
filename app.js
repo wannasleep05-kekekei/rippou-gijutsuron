@@ -106,10 +106,10 @@ function result(i){
 /* ---- 解説動画 ---- */
 const mov=()=>`約${Math.round(D.vid.len/60)}分`;
 const movie=()=>`<h2 style="margin-top:18px">動画で全体をつかむ（${mov()}）</h2><div class="card"><p>架空の「夜間騒音防止法」を1つ作りながら、14回分の流れを説明します。字幕つきなので、音を出さなくても見られます。</p>
-  <video id="mv" controls playsinline preload="metadata" poster="video/poster.jpg" src="video/intro.mp4" width="1920" height="1080"></video>
+  <video id="mv" controls playsinline preload="metadata" poster="video/poster.jpg" src="video/intro.mp4?v=5" width="1920" height="1080"></video>
   <div class="chips" style="margin-top:12px" role="group" aria-label="見たい場面へ移動">${D.vid.ch.map(c=>`<button data-t="${c[0]}">${mmss(c[0]*1000)} ${c[1]}</button>`).join('')}</div>
   <details style="margin-top:14px"><summary>動画の内容を文字で読む</summary>${D.vid.ch.map(c=>`<h3 style="margin-top:14px">${c[1]}</h3>${c[2].map(l=>`<p style="margin:0 0 6px">${esc(l[1])}${l[2]?' '+chip(l[2],l[3]):''}</p>`).join('')}`).join('')}</details>
-  <p class="sm mut" style="margin:0">音声は合成音声です。<a class="lk" target="_blank" rel="noopener" href="https://huggingface.co/litagin/style_bert_vits2_jvnv">Style-Bert-VITS2 JVNVコーパスモデル</a>（CC BY-SA 4.0）を使用しています。</p></div>`;
+  <p class="sm mut" style="margin:0">音声は合成音声です（<a class="lk" target="_blank" rel="noopener" href="https://voicevox.hiroshiba.jp/">VOICEVOX:雨晴はう</a>）。</p></div>`;
 function wireMovie(){const v=$('#mv'),b=$$('[data-t]');b.forEach(e=>e.onclick=()=>{v.currentTime=+e.dataset.t;v.play().catch(()=>{});v.scrollIntoView({behavior:'smooth',block:'center'})});
   v.ontimeupdate=()=>{let k=-1;if(v.currentTime>0)b.forEach((e,i)=>{if(v.currentTime>=+e.dataset.t-.05)k=i});b.forEach((e,i)=>e.classList.toggle('on',i===k))}}
 /* ---- 全体の概要（初学者向け） ---- */

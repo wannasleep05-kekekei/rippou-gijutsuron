@@ -6,7 +6,7 @@ https://wannasleep05-kekekei.github.io/rippou-gijutsuron/
 
 - 模試1：全200問から20問をランダムに出題（第1〜14回のすべてから最低1問ずつ）
 - 解説：全選択肢に、根拠となる講義資料の回・ページ・該当箇所を表示
-- 解説動画：全体の流れを約6分で説明（`video/intro.mp4`。合成音声は [Style-Bert-VITS2 JVNVコーパスモデル](https://huggingface.co/litagin/style_bert_vits2_jvnv)、CC BY-SA 4.0）
+- 解説動画：全体の流れを約6分で説明（`video/intro.mp4`。音声は合成音声、VOICEVOX:雨晴はう）
 - 全体の概要：法律をはじめて学ぶ人向けの入門ページ
 - 要点：講義回ごとのまとめと、数字・学説・判例・法令用語の対比表
 - 講義資料：`pdf/` にPDF、`pages/` に表示用のページ画像（許可を得て掲載）
